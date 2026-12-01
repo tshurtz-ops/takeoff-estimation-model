@@ -1,0 +1,117 @@
+{
+  "example-01": {
+    "material_name": "Exterior \u00b7 North",
+    "quantity": 40.0,
+    "unit": "LF"
+  },
+  "example-02": {
+    "material_name": "Exterior \u00b7 East",
+    "quantity": 30.0,
+    "unit": "LF"
+  },
+  "example-03": {
+    "material_name": "Exterior \u00b7 South",
+    "quantity": 40.0,
+    "unit": "LF"
+  },
+  "example-04": {
+    "material_name": "Exterior \u00b7 West",
+    "quantity": 30.0,
+    "unit": "LF"
+  },
+  "example-05": {
+    "material_name": "Partition \u00b7 Bedrooms",
+    "quantity": 40.0,
+    "unit": "LF"
+  },
+  "example-06": {
+    "material_name": "Partition \u00b7 Bedroom 01 / 02",
+    "quantity": 12.0,
+    "unit": "LF"
+  },
+  "example-07": {
+    "material_name": "Partition \u00b7 Bedroom 02 / 03",
+    "quantity": 12.0,
+    "unit": "LF"
+  },
+  "example-08": {
+    "material_name": "Partition \u00b7 Living / Kitchen",
+    "quantity": 18.0,
+    "unit": "LF"
+  },
+  "example-09": {
+    "material_name": "Partition \u00b7 Bathrooms",
+    "quantity": 18.0,
+    "unit": "LF"
+  },
+  "example-10": {
+    "material_name": "Partition \u00b7 Bath 01 / 02",
+    "quantity": 8.0,
+    "unit": "LF"
+  },
+  "example-11": {
+    "material_name": "Interior doors \u00b7 6 locations",
+    "quantity": 6,
+    "unit": "EA"
+  },
+  "example-12": {
+    "material_name": "Exterior entry door",
+    "quantity": 1,
+    "unit": "EA"
+  },
+  "example-13": {
+    "material_name": "Windows \u00b7 6 locations",
+    "quantity": 6,
+    "unit": "EA"
+  },
+  "example-14": {
+    "material_name": "Bedroom 01 \u00b7 Flooring",
+    "quantity": 160.0,
+    "unit": "SF"
+  },
+  "example-15": {
+    "material_name": "Bedroom 02 \u00b7 Flooring",
+    "quantity": 160.0,
+    "unit": "SF"
+  },
+  "example-16": {
+    "material_name": "Bedroom 03 \u00b7 Flooring",
+    "quantity": 160.0,
+    "unit": "SF"
+  },
+  "example-17": {
+    "material_name": "Living / Dining \u00b7 Flooring",
+    "quantity": 360.0,
+    "unit": "SF"
+  },
+  "example-18": {
+    "material_name": "Kitchen \u00b7 Flooring",
+    "quantity": 144.0,
+    "unit": "SF"
+  },
+  "example-19": {
+    "material_name": "Hall \u00b7 Flooring",
+    "quantity": 72.0,
+    "unit": "SF"
+  },
+  "example-20": {
+    "material_name": "Bath 01 \u00b7 Flooring",
+    "quantity": 72.0,
+    "unit": "SF"
+  },
+  "example-21": {
+    "material_name": "Bath 02 \u00b7 Flooring",
+    "quantity": 72.0,
+    "unit": "SF"
+  },
+  "example-22": {
+    "material_name": "Bedroom partition \u00b7 Gross drywall",
+    "quantity": 640,
+    "unit": "SF"
+  },
+  "example-23": {
+    "material_name": "Bedroom partition \u00b7 Basic studs",
+    "quantity": 31,
+    "unit": "EA"
+  }
+}
