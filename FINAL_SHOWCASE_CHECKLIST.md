@@ -1,8 +1,8 @@
 # Final showcase checklist and rubric audit
 ## Instructor: AI functionality (5 points)
 - COMPLETE — Backend suite: 30 passed November 30; see FINAL_TEST_RESULTS.md.
-- BLOCKED — Current live AI processing and comparison to known quantities: Clemson returned HTTP 403.
-- INCOMPLETE — Current end-to-end upload, processing, edit and export verification.
+- COMPLETE — Live Clemson model greeting and synthetic drawing analysis passed on November 30 over VPN; 27 candidates validated. Aggregate door and window candidate counts match the fixture; see FINAL_TEST_RESULTS.md for limitations.
+- COMPLETE — Isolated application API test covered sample PDF upload, real analysis, review status, edit and Excel export on November 30. Full browser interaction remains to be tested.
 - REQUIRES MANUAL ACTION — Locate a dated midterm baseline and document evidenced improvements.
 ## Instructor: showcase and communication (5 points)
 - INCOMPLETE — Showcase source includes six sections; public deployment and independent access unverified.
@@ -12,7 +12,7 @@
 ## Instructor: usability (5 points)
 - COMPLETE — Frontend type check and build pass.
 - INCOMPLETE — Current browser, keyboard, responsive and full workflow checks. Earlier dated checks are in IMPLEMENTATION_STATUS.md.
-- REQUIRES MANUAL ACTION — Supply actual instructor/user feedback if available.
+- COMPLETE — The supplied product report describes feedback from five prototype participants, including omissions on dense plans and requests for scale and review controls. The original test data and a dated midterm baseline were not supplied.
 ## Peer evaluation (15 points)
 - INCOMPLETE — Live AI demonstration, public site and recorded video. No peer score is claimed.
 ## Submission

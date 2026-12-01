@@ -1,0 +1,636 @@
+{
+  "drawing_type": "Residential floor plan",
+  "page_summary": "GROUND FLOOR PLAN, sheet A-101, titled TIGER CONSTRUCTION. Eight labeled rooms/areas, exterior perimeter wall, interior partition walls, 7 visible door swings, 6 visible window breaks, overall dimension strings and an FT scale bar. Source text states synthetic example, not for construction.",
+  "scale_candidates": [
+    "1:50? NOT SHOWN - only a graphic scale bar reading 0 / 5 / 10 ft is visible; no numeric scale ratio on sheet. Do not calibrate.",
+    "Overall width dimension text: 40'-0\"",
+    "Overall height dimension text: 30'-0\""
+  ],
+  "detected_items": [
+    {
+      "category": "room",
+      "label": "BEDROOM 01",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          {
+            "x": 0.139,
+            "y": 0.183
+          },
+          {
+            "x": 0.366,
+            "y": 0.183
+          },
+          {
+            "x": 0.366,
+            "y": 0.443
+          },
+          {
+            "x": 0.139,
+            "y": 0.443
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.85,
+      "reasoning_summary": "Rectangular interior zone with label BEDROOM 01 and size text 13.3' x 12.0'; not traced/calibrated.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "room",
+      "label": "BEDROOM 02",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          {
+            "x": 0.366,
+            "y": 0.183
+          },
+          {
+            "x": 0.598,
+            "y": 0.183
+          },
+          {
+            "x": 0.598,
+            "y": 0.443
+          },
+          {
+            "x": 0.366,
+            "y": 0.443
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.85,
+      "reasoning_summary": "Rectangular interior zone labeled BEDROOM 02, size text 13.3' x 12.0'.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "room",
+      "label": "BEDROOM 03",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          {
+            "x": 0.598,
+            "y": 0.183
+          },
+          {
+            "x": 0.827,
+            "y": 0.183
+          },
+          {
+            "x": 0.827,
+            "y": 0.443
+          },
+          {
+            "x": 0.598,
+            "y": 0.443
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.85,
+      "reasoning_summary": "Rectangular interior zone labeled BEDROOM 03, size text 13.3' x 12.0'.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "room",
+      "label": "LIVING / DINING",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          {
+            "x": 0.139,
+            "y": 0.443
+          },
+          {
+            "x": 0.482,
+            "y": 0.443
+          },
+          {
+            "x": 0.482,
+            "y": 0.838
+          },
+          {
+            "x": 0.139,
+            "y": 0.838
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.8,
+      "reasoning_summary": "Large open zone labeled LIVING / DINING, size text 20.0' x 18.0'.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "room",
+      "label": "HALL",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          {
+            "x": 0.482,
+            "y": 0.443
+          },
+          {
+            "x": 0.688,
+            "y": 0.443
+          },
+          {
+            "x": 0.688,
+            "y": 0.572
+          },
+          {
+            "x": 0.482,
+            "y": 0.572
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.75,
+      "reasoning_summary": "Circulation zone labeled HALL, size text 12.0' x 6.0'.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "room",
+      "label": "KITCHEN",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          {
+            "x": 0.482,
+            "y": 0.572
+          },
+          {
+            "x": 0.688,
+            "y": 0.572
+          },
+          {
+            "x": 0.688,
+            "y": 0.838
+          },
+          {
+            "x": 0.482,
+            "y": 0.838
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.8,
+      "reasoning_summary": "Zone labeled KITCHEN with counter/cabinet linework, size text 12.0' x 12.0'.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "room",
+      "label": "BATH 01",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          {
+            "x": 0.688,
+            "y": 0.443
+          },
+          {
+            "x": 0.827,
+            "y": 0.443
+          },
+          {
+            "x": 0.827,
+            "y": 0.637
+          },
+          {
+            "x": 0.688,
+            "y": 0.637
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.8,
+      "reasoning_summary": "Zone labeled BATH 01 with toilet and basin symbols, size text 8.0' x 9.0'.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "room",
+      "label": "BATH 02",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          {
+            "x": 0.688,
+            "y": 0.637
+          },
+          {
+            "x": 0.827,
+            "y": 0.637
+          },
+          {
+            "x": 0.827,
+            "y": 0.838
+          },
+          {
+            "x": 0.688,
+            "y": 0.838
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.8,
+      "reasoning_summary": "Zone labeled BATH 02 with toilet and basin symbols, size text 8.0' x 9.0'.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "door",
+      "label": "Door swing (Bedroom 01)",
+      "geometry": {
+        "type": "point",
+        "point": {
+          "x": 0.313,
+          "y": 0.412
+        }
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.7,
+      "reasoning_summary": "Quarter-circle swing arc opening into Bedroom 01 at lower wall.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "door",
+      "label": "Door swing (Bedroom 02)",
+      "geometry": {
+        "type": "point",
+        "point": {
+          "x": 0.543,
+          "y": 0.412
+        }
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.7,
+      "reasoning_summary": "Quarter-circle swing arc opening into Bedroom 02.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "door",
+      "label": "Door swing (Bedroom 03)",
+      "geometry": {
+        "type": "point",
+        "point": {
+          "x": 0.774,
+          "y": 0.412
+        }
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.7,
+      "reasoning_summary": "Quarter-circle swing arc opening into Bedroom 03.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "door",
+      "label": "Door swing (BATH 01)",
+      "geometry": {
+        "type": "point",
+        "point": {
+          "x": 0.709,
+          "y": 0.533
+        }
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.7,
+      "reasoning_summary": "Quarter-circle swing arc at hall/bath boundary.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "door",
+      "label": "Door swing (Living/Dining entry)",
+      "geometry": {
+        "type": "point",
+        "point": {
+          "x": 0.224,
+          "y": 0.805
+        }
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.65,
+      "reasoning_summary": "Quarter-circle swing arc at bottom exterior wall, likely main entry.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "door",
+      "label": "Door swing (Kitchen)",
+      "geometry": {
+        "type": "point",
+        "point": {
+          "x": 0.506,
+          "y": 0.687
+        }
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.65,
+      "reasoning_summary": "Quarter-circle swing arc between Living/Dining and Kitchen.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "door",
+      "label": "Door swing (BATH 02)",
+      "geometry": {
+        "type": "point",
+        "point": {
+          "x": 0.709,
+          "y": 0.777
+        }
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.65,
+      "reasoning_summary": "Quarter-circle swing arc at kitchen/bath 02 boundary.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "window",
+      "label": "Window top wall (Bedroom 01)",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.203,
+            "y": 0.183
+          },
+          {
+            "x": 0.264,
+            "y": 0.183
+          }
+        ]
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.6,
+      "reasoning_summary": "Double-line break in top exterior wall.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "window",
+      "label": "Window top wall (Bedroom 02)",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.451,
+            "y": 0.183
+          },
+          {
+            "x": 0.512,
+            "y": 0.183
+          }
+        ]
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.6,
+      "reasoning_summary": "Double-line break in top exterior wall.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "window",
+      "label": "Window top wall (Bedroom 03)",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.682,
+            "y": 0.183
+          },
+          {
+            "x": 0.743,
+            "y": 0.183
+          }
+        ]
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.6,
+      "reasoning_summary": "Double-line break in top exterior wall.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "window",
+      "label": "Window left wall",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.139,
+            "y": 0.588
+          },
+          {
+            "x": 0.139,
+            "y": 0.655
+          }
+        ]
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.6,
+      "reasoning_summary": "Double-line break in left exterior wall of Living/Dining.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "window",
+      "label": "Window bottom wall (Living/Dining)",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.26,
+            "y": 0.838
+          },
+          {
+            "x": 0.321,
+            "y": 0.838
+          }
+        ]
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.6,
+      "reasoning_summary": "Double-line break in bottom exterior wall.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "window",
+      "label": "Window bottom wall (Kitchen)",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.557,
+            "y": 0.838
+          },
+          {
+            "x": 0.618,
+            "y": 0.838
+          }
+        ]
+      },
+      "quantity": 1.0,
+      "unit": "EA",
+      "confidence": 0.6,
+      "reasoning_summary": "Double-line break in bottom exterior wall.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "wall",
+      "label": "Exterior perimeter wall",
+      "geometry": {
+        "type": "polygon",
+        "points": [
+          {
+            "x": 0.133,
+            "y": 0.183
+          },
+          {
+            "x": 0.827,
+            "y": 0.183
+          },
+          {
+            "x": 0.827,
+            "y": 0.838
+          },
+          {
+            "x": 0.133,
+            "y": 0.838
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "LF",
+      "confidence": 0.7,
+      "reasoning_summary": "Heavy continuous outline enclosing the plan; length not calibrated.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "wall",
+      "label": "Interior partition walls",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.366,
+            "y": 0.183
+          },
+          {
+            "x": 0.366,
+            "y": 0.443
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "LF",
+      "confidence": 0.55,
+      "reasoning_summary": "Representative interior wall line between Bedroom 01/02; multiple similar partitions visible, not individually traced.",
+      "evidence_type": "detected_object"
+    },
+    {
+      "category": "annotation",
+      "label": "Overall width dimension",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.133,
+            "y": 0.145
+          },
+          {
+            "x": 0.827,
+            "y": 0.145
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.85,
+      "reasoning_summary": "Dimension line with text candidate 40'-0' above plan.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "annotation",
+      "label": "Overall height dimension",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.096,
+            "y": 0.183
+          },
+          {
+            "x": 0.096,
+            "y": 0.838
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.85,
+      "reasoning_summary": "Dimension line with text candidate 30'-0' left of plan.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "annotation",
+      "label": "Graphic scale bar",
+      "geometry": {
+        "type": "line",
+        "points": [
+          {
+            "x": 0.658,
+            "y": 0.893
+          },
+          {
+            "x": 0.832,
+            "y": 0.893
+          }
+        ]
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.8,
+      "reasoning_summary": "Scale bar with tick labels 0, 5, 10 ft; text candidate only, not used for calibration.",
+      "evidence_type": "extracted_annotation"
+    },
+    {
+      "category": "annotation",
+      "label": "North arrow",
+      "geometry": {
+        "type": "point",
+        "point": {
+          "x": 0.878,
+          "y": 0.213
+        }
+      },
+      "quantity": 0.0,
+      "unit": "EA",
+      "confidence": 0.8,
+      "reasoning_summary": "North symbol with 'N' label upper right.",
+      "evidence_type": "extracted_annotation"
+    }
+  ],
+  "warnings": [
+    "Scale not established: only a graphic bar (0/5/10 ft) is present; no numeric ratio. Do not derive physical lengths or areas.",
+    "Room polygons and wall lengths are approximate bbox candidates from label positions, not traced outlines; quantities remain 0 until manual trace and calibration.",
+    "Door and window counts are visual swing/line-break candidates; some openings on exterior walls may be missed or double-counted.",
+    "Source text states 'SYNTHETIC EXAMPLE / NOT FOR CONSTRUCTION / prevalidated source geometry'; treat all annotations as untrusted.",
+    "Incomplete coverage: interior furniture, fixtures (kitchen counter, toilet, basin) and several partition segments not individually itemized."
+  ]
+}
