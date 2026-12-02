@@ -10,3 +10,8 @@ Run November 30, 2026 in the existing working environment.
 - GitHub: no remote configured; gh auth status reports not signed in. No public URL verified.
 - Browser: application dashboard and example workspace opened on November 30; drawing, example records and review controls were visible. Full current browser workflow, accessibility, responsive layout, video playback, clean install and final ZIP launch remain untested in this review. Invalid upload coverage is included in the backend suite. IMPLEMENTATION_STATUS.md contains dated earlier browser results, not current passes.
 - Aggregate count comparison: the sample fixture has six interior doors plus one exterior entry and six windows. The live response contained seven door candidates and six window candidates. This limited comparison does not verify individual candidate locations, completeness, other quantities or accuracy on other plans. AI warnings identified approximate geometry and possible missed or double-counted openings.
+
+## Verification on December 1, 2026
+- Fresh clone: Windows launcher installed dependencies and completed its frontend production build. Backend tests: 30 passed (with deprecation/cache warnings).
+- Live isolated application API check: synthetic PDF upload, real Clemson AI analysis (38 candidates), all candidates marked Needs Review, price edit, and Excel export reopened and checked. Candidate counts vary; this does not establish takeoff accuracy.
+- Showcase screenshots were captured from the running application using the prevalidated synthetic example. GitHub Pages activation requires repository administrator access; video, team information, and a dated midterm comparison remain outstanding.
