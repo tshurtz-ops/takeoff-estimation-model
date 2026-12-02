@@ -49,7 +49,7 @@ See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for verified results an
 
 ## Showcase preparation
 
-The separate static [showcase website source](showcase/index.html), [live demo guide](LIVE_DEMO_GUIDE.md), [recording script](PRODUCT_DEMO_SCRIPT.md), [test results](FINAL_TEST_RESULTS.md), and [rubric checklist](FINAL_SHOWCASE_CHECKLIST.md) are included. A public website, recorded demonstration, verified repository URL, team details and a dated midterm comparison are still required before submission. The supplied product report describes feedback from five prototype participants; original test data and the timing of individual changes were not provided.
+The [public Product Showcase Website](https://tshurtz-ops.github.io/takeoff-estimation-model/) and its [source](showcase/index.html), [live demo guide](LIVE_DEMO_GUIDE.md), [recording script](PRODUCT_DEMO_SCRIPT.md), [test results](FINAL_TEST_RESULTS.md), and [rubric checklist](FINAL_SHOWCASE_CHECKLIST.md) are included. A recorded demonstration and a dated midterm comparison are still required before submission. The supplied product report describes feedback from five prototype participants; original test data and the timing of individual changes were not provided.
 
 The optional `backend/.venv/Scripts/python scripts/showcase_live_check.py` runs a real upload-to-export test using the synthetic plan and temporary local storage. It requires Clemson network or VPN access and a configured key. The saved `sample_data/expected_results/live-ai-result-2026-11-30.json` is a previously generated response, not a live result or verified estimate.
 
