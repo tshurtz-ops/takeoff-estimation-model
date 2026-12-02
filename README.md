@@ -1,2 +1,5 @@
 # Showcase website
-Open index.html locally to preview. Before publishing, confirm team names and course details, embed a real accessible video, add actual screenshots, and document improvements supported by a midterm baseline. Configure GitHub Pages in the authorized repository and verify links, video, responsive layout and signed-out access.
+
+The static site in this directory is intended for GitHub Pages; it does not deploy the application. Screenshots show the actual local application using the synthetic example. The demonstration video and team names must be added after they are supplied. The product report describes participant feedback, but a dated midterm baseline is still needed to substantiate a timeline of improvements.
+
+To publish, an administrator can set GitHub Pages to deploy from the `gh-pages` branch and `/ (root)`. Verify the resulting site and video access after publishing.
