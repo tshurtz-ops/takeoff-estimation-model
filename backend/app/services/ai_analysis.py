@@ -1,6 +1,9 @@
+import logging
+import socket
+import ssl
 import base64
 import os
-from openai import OpenAI, APITimeoutError, APIConnectionError, AuthenticationError
+from openai import OpenAI, APITimeoutError, APIConnectionError, AuthenticationError, APIStatusError
 from pydantic import ValidationError
 from .. import config
 from ..database import db, get, put, uid, now, all_records
@@ -58,16 +61,42 @@ def run_analysis(job_id):
             sheet.update(analysis_status='completed',analysis_summary=result.page_summary,analysis_warnings=result.warnings,scale_candidates=result.scale_candidates)
             put(c,'sheets',sheet)
     except Exception as exc:
-        if isinstance(exc,APITimeoutError):
-            message='Clemson AI request timed out. Check Clemson campus/VPN access and retry. Your drawing and existing items are preserved.'
-        elif isinstance(exc,AuthenticationError):
-            message='Clemson AI authentication failed. Check RCD_LLM_API_KEY in backend/.env and your RCD allocation, then restart the backend. Existing data is preserved.'
-        elif isinstance(exc,APIConnectionError):
-            message='Cannot connect to Clemson AI. Connect to the Clemson network or Clemson VPN, then retry. Your drawing and existing items are preserved.'
-        elif isinstance(exc,(ValidationError,ValueError)):
-            message='AI returned an invalid or incomplete structured result. No findings were saved. Retry or use manual tools.'
+        causes = []
+        cause = exc
+        while cause is not None and cause not in causes:
+            causes.append(cause)
+            cause = cause.__cause__ or cause.__context__
+        status = getattr(exc, 'status_code', None)
+        logging.getLogger(__name__).warning(
+            "Analysis job %s failed: HTTP=%s causes=%s",
+            job_id, status, [(type(e).__name__, getattr(e, 'errno', None)) for e in causes],
+        )
+        if isinstance(exc, APITimeoutError):
+            message = 'Clemson AI timed out waiting for a response. Retry the selected page.'
+        elif isinstance(exc, AuthenticationError):
+            message = 'Clemson AI rejected the credential (HTTP 401). Check backend/.env and restart the backend.'
+        elif isinstance(exc, APIStatusError):
+            detail = {
+                403: 'Access denied. Check your Clemson allocation and model permissions.',
+                404: 'Endpoint or model unavailable.',
+                413: 'The selected page exceeds the provider payload limit.',
+                429: 'Quota or request limit reached. Check your allocation and retry later.',
+            }.get(status, 'The provider could not process the request.' if status < 500 else 'The provider reported a server error.')
+            message = f'Clemson AI returned HTTP {status}. {detail}'
+        elif isinstance(exc, APIConnectionError):
+            if any(isinstance(e, ssl.SSLError) for e in causes):
+                detail = 'TLS certificate or handshake failure.'
+            elif any(isinstance(e, socket.gaierror) for e in causes):
+                detail = 'DNS lookup failed.'
+            elif any(getattr(e, 'errno', None) in (13, 10013) for e in causes):
+                detail = 'The operating system blocked the backend network connection.'
+            else:
+                detail = 'Transport failed before an HTTP response was available. Check backend network access, proxy settings and campus/VPN connectivity.'
+            message = f'Cannot connect to Clemson AI. {detail}'
+        elif isinstance(exc, (ValidationError, ValueError)):
+            message = 'AI returned an invalid or incomplete structured result. No findings were saved. Retry or use manual tools.'
         else:
-            message='Clemson AI request failed. Check your RCD API key, allocation, Qwen model access and campus/VPN connection, then retry. Existing data is preserved.'
+            message = 'Local analysis processing failed. Check the backend error log for the exception type.'
         with db() as c:
             if not get(c,'jobs',job_id): return
             job.update(status='failed',error=message,completed_at=now());put(c,'jobs',job)
