@@ -14,6 +14,7 @@ from .services.pdf_processing import inspect_pdf, preview
 from .services.estimating import estimate, priced, update_children
 from .services.measurement import calibrate, measure
 from .services.excel_export import workbook, csv_export
+from .services.pricing import apply_reference
 from .services.ai_analysis import run_analysis
 
 MISSING_KEY='AI analysis is not configured. Add RCD_LLM_API_KEY in backend/.env to analyze new drawings with Clemson AI. The example project and manual takeoff tools remain available.'
@@ -21,6 +22,14 @@ MISSING_KEY='AI analysis is not configured. Add RCD_LLM_API_KEY in backend/.env 
 @asynccontextmanager
 async def lifespan(app):
     init_db();seed_demo()
+    with db() as c:
+        for item in all_records(c, 'items'):
+            if item.get('original_ai') and 'pricing_status' not in item and not item['unit_price']:
+                previous = item.copy()
+                apply_reference(item)
+                if item['quantity'] and item['unit'] != previous['unit']:
+                    item = dict(previous, pricing_status='Pricing Required')
+                put(c, 'items', item)
     yield
 
 app=FastAPI(title='Tiger Construction',version='1.0.0',lifespan=lifespan)
@@ -159,6 +168,13 @@ def add_item(id:str,value:ItemCreate):
             try: item['quantity']=measure(item,s)
             except ValueError as exc: raise HTTPException(422,str(exc)) from exc
             item['source_type']='manual_measurement'
+        if 'unit_price' not in value.model_fields_set:
+            candidate = item.copy()
+            apply_reference(candidate)
+            if candidate['unit'] == item['unit']:
+                item = candidate
+            else:
+                item['pricing_status'] = 'Pricing Required'
         put(c,'items',item);touch(c,id);return priced(item)
 
 @app.patch('/api/takeoff/{id}')
@@ -167,6 +183,8 @@ def patch_item(id:str,value:ItemPatch):
     with db() as c:
         item=require(c,'items',id)
         if 'material_name' in changes and not changes['material_name'].strip(): raise HTTPException(422,'Material name cannot be blank.')
+        if 'unit_price' in changes:
+            item.update(pricing_status='Manual', pricing_basis='User-entered material rate.', pricing_source=None, pricing_version=None)
         if 'quantity' in changes and changes['quantity']!=item['quantity']:
             item.setdefault('original_quantity',item['quantity'])
             item.update(measurement=None,source_type='human_modified',review_status='Reviewed')

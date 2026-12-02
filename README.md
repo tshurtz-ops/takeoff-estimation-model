@@ -56,3 +56,9 @@ The optional `backend/.venv/Scripts/python scripts/showcase_live_check.py` runs 
 ## Midterm improvements
 
 The supplied product report describes participant feedback and requests for manual scale control and clearer review. The application now includes calibration and review controls. A dated midterm baseline was not supplied, so the timing and extent of improvements cannot be independently verified.
+
+## Automatic unit costs
+
+AI-identified materials receive preliminary, editable reference prices after analysis. Check the pricing status and rate basis, resolve items marked Pricing Required, and verify supplier quotations before bidding. See [Clemson material cost references](PRICING.md).
+
+The fictional Willow Creek drawing used in the recording script is included in the submission package. The answer key is separate from the upload.

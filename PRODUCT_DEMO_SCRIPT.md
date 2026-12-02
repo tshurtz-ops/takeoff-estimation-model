@@ -1,13 +1,10 @@
 # Product demonstration script
-Target: 2–4 minutes. Record the actual application. Do not represent the example as live AI.
+Target length: three minutes. Use the Willow Creek Design Office drawing in Final Showcase Demo Materials.
 
-1. Explain that estimators count and measure drawing elements and need to trace quantities to their sources.
-2. Open Tiger Construction. Create a project and upload sample_data/drawings/residential-example.pdf.
-3. Select a page and choose Analyze with AI. Show the actual response. Live analysis passed on November 30 while connected to Clemson VPN. Retest before recording; if it fails, say so and use the backup.
-4. Review candidate findings, their status and the source drawing. Explain that physical lengths and areas require calibration and manual tracing.
-5. Show calibration and a manual measurement. Edit a quantity or price, show the estimate, and export Excel.
-6. If needed, open Explore Example Takeoff. Identify its 23 records as prevalidated synthetic example data, not live AI. Show the linked interior-door markers.
-7. Explain practical value and human verification. The product report describes feedback from five prototype participants, including a request for manual scale control and clearer review. Show those current capabilities without claiming an unverified midterm timeline.
-8. Close with limitations: review remains essential, prices are illustrative, and this is not a complete construction estimate.
-
-Record the screen and microphone; hide credentials. Verify playback, host where the instructor can access it, and embed the real video in showcase/index.html. Verify signed-out access.
+1. Create a new project and upload **Tiger Construction - Final Demo Drawing.pdf**. Explain how an estimator links each quantity to its drawing.
+2. Select A-101 and choose **Analyze with AI**. Show the live results and the preliminary project material total. Counts and coverage can vary between runs.
+3. In **Takeoff table**, select a door or window with a positive count. Show its estimated unit cost, pricing status and benchmark assumption. Read the quantity, rate and extended cost from this run.
+4. Change the rate to an illustrative supplier price and identify it as an example. Show the **Manual** label and the changed category and project totals. Reopen the project to show the saved price.
+5. Calibrate the 36-foot overall dimension and trace Office 101. Name the material “Carpet tile” and leave the price field empty to use the material reference. Compare the traced area with 144 square feet. Avoid pricing the same floor twice.
+6. Open **Estimate** and **Export Excel**. Show the material subtotal and contingency, then the rate basis, reference URL and pricing status on **Material Takeoff**. Explain that missing specifications require review and that bidders should confirm current supplier quotations.
+7. If the live connection fails during recording, identify that failure before showing the built-in prevalidated example. Keep credentials off screen.

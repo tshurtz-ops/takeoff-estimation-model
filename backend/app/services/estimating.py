@@ -15,7 +15,7 @@ def estimate(project, items):
     cats = {}
     for i in active:
         cats[i['category']] = money(cats.get(i['category'], 0) + i['extended_cost'])
-    return {'subtotal': subtotal, 'contingency': contingency, 'grand_total': money(subtotal+contingency), 'categories': cats, 'item_count': len(items), 'needs_review': sum(i['review_status'] == 'Needs Review' for i in items)}
+    return {'subtotal': subtotal, 'contingency': contingency, 'grand_total': money(subtotal+contingency), 'categories': cats, 'item_count': len(items), 'pricing_required': sum(i.get('pricing_status') == 'Pricing Required' for i in active), 'unmeasured_estimates': sum(i.get('pricing_status') == 'Estimated · review' and not i['quantity'] for i in active), 'needs_review': sum(i['review_status'] == 'Needs Review' for i in items)}
 
 def update_children(c, parent):
     from ..database import all_records, put, now

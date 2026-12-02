@@ -3,7 +3,7 @@ export type Geometry = {type:'point';point:Point}|{type:'line'|'polygon';points:
 export type Review = 'Needs Review'|'Reviewed'|'Approved'|'Rejected';
 export interface Item {
   id:string;project_id:string;sheet_id:string;material_name:string;category:string;
-  quantity:number;unit:string;unit_price:number;waste_percent:number;extended_cost:number;adjusted_quantity:number;
+  quantity:number;unit:string;unit_price:number;pricing_status?:string;pricing_basis?:string;waste_percent:number;extended_cost:number;adjusted_quantity:number;
   geometry:Geometry|null;source_type:string;confidence:number|null;review_status:Review;notes:string;
   measurement:string|null;parent_id?:string;wall_height?:number;finished_sides?:number;opening_deduction?:number;stud_spacing?:number;
   original_quantity?:number;original_ai?:unknown;
@@ -13,7 +13,7 @@ export interface Sheet {
   calibration:{start:Point;end:Point;distance:number;unit:string;feet_per_point:number}|null;
   analysis_status:string;analysis_summary?:string;analysis_warnings?:string[];scale_candidates?:string[];
 }
-export interface Estimate { subtotal:number;contingency:number;grand_total:number;categories:Record<string,number>;item_count:number;needs_review:number }
+export interface Estimate { subtotal:number;contingency:number;grand_total:number;categories:Record<string,number>;item_count:number;pricing_required:number;unmeasured_estimates:number;needs_review:number }
 export interface Project {
   id:string;name:string;description:string;is_example:boolean;contingency_percent:number;
   created_at:string;updated_at:string;sheets:Sheet[];items:Item[];estimate:Estimate;

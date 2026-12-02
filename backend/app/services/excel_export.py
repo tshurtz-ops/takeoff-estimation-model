@@ -8,7 +8,7 @@ from .estimating import priced, estimate
 
 DISCLAIMER='Illustrative Demo Pricing — Not a Live Supplier Quote'
 LIMITATIONS='Material estimate only; excludes labor, equipment, overhead and permits. AI findings require human review. Confidence is a heuristic. Rejected items are excluded from estimate totals.'
-HEADERS=['Item ID','Material','Category','Quantity','Unit','Unit Price','Extended Cost','Waste %','Review Status','Source Page','Source Type','Notes']
+HEADERS=['Item ID','Material','Category','Quantity','Unit','Unit Price','Extended Cost','Waste %','Review Status','Source Page','Source Type','Notes','Pricing Status','Rate Basis','Reference URL','Catalog Version']
 
 def safe(value):
     # Prevent spreadsheet formula injection in filenames, labels and notes.
@@ -18,15 +18,19 @@ def rows(items,sheets):
     labels={s['id']:s['label'] for s in sheets}
     for item in items:
         i=priced(item)
-        yield [safe(x) for x in [i['id'],i['material_name'],i['category'],i['quantity'],i['unit'],i['unit_price'],i['extended_cost'],i['waste_percent'],i['review_status'],labels.get(i['sheet_id'],''),i['source_type'],i.get('notes','')]]
+        yield [safe(x) for x in [i['id'],i['material_name'],i['category'],i['quantity'],i['unit'],None if i.get('pricing_status') in ('Pricing Required','Reference only') else i['unit_price'],i['extended_cost'],i['waste_percent'],i['review_status'],labels.get(i['sheet_id'],''),i['source_type'],i.get('notes',''),i.get('pricing_status','Example' if i['source_type']=='example' else 'Manual'),i.get('pricing_basis',''),i.get('pricing_source'),i.get('pricing_version')]]
 
 def workbook(project,items,sheets):
     wb=Workbook()
     summary=wb.active; summary.title='Project Summary'
     totals=estimate(project,items)
     summary.append(['TIGER CONSTRUCTION','MATERIAL ESTIMATE'])
-    for row in [('Project',project['name']),('Export date',now()),('Drawing',', '.join(dict.fromkeys(s['filename'] for s in sheets))),('Analysis method','Prevalidated synthetic example' if project.get('is_example') else 'Manual and/or AI candidates; see item provenance'),('Calibration', '; '.join(f"{s['label']}: {'Calibrated' if s['calibration'] else 'Not calibrated'}" for s in sheets)),('Material subtotal',totals['subtotal']),('Contingency %',project.get('contingency_percent',0)),('Contingency',totals['contingency']),('Grand total',totals['grand_total']),('Pricing',DISCLAIMER if project.get('is_example') else 'User-entered unit prices. Zero prices mean unpriced materials.'),('Scope',LIMITATIONS)]:
+    for row in [('Project',project['name']),('Export date',now()),('Drawing',', '.join(dict.fromkeys(s['filename'] for s in sheets))),('Analysis method','Prevalidated synthetic example' if project.get('is_example') else 'Manual and/or AI candidates; see item provenance'),('Calibration', '; '.join(f"{s['label']}: {'Calibrated' if s['calibration'] else 'Not calibrated'}" for s in sheets)),('Material subtotal',totals['subtotal']),('Contingency %',project.get('contingency_percent',0)),('Contingency',totals['contingency']),('Grand total',totals['grand_total']),('Pricing',DISCLAIMER if project.get('is_example') else 'Preliminary material rates. Verify against current supplier quotations. Totals exclude unresolved costs.'),('Scope',LIMITATIONS)]:
         summary.append([safe(x) for x in row])
+    summary.append(['Items requiring pricing', totals['pricing_required']])
+    summary.append(['Estimated rates awaiting quantities', totals['unmeasured_estimates']])
+    for category, total in totals['categories'].items():
+        summary.append([category + ' material subtotal', total])
     for name,data in [('Material Takeoff',items),('Review Flags',[i for i in items if i['review_status']=='Needs Review'])]:
         ws=wb.create_sheet(name); ws.append(HEADERS)
         for row in rows(data,sheets):
@@ -36,7 +40,7 @@ def workbook(project,items,sheets):
             for col in (5,6): row[col].number_format='"$"#,##0.00'
     assumptions=wb.create_sheet('Assumptions'); assumptions.append(['Assumption','Details'])
     assumptions.append(['Scope',LIMITATIONS])
-    assumptions.append(['Pricing',DISCLAIMER if project.get('is_example') else 'User-entered material pricing; no live supplier quotes.'])
+    assumptions.append(['Pricing',DISCLAIMER if project.get('is_example') else 'Regional benchmarks and manual overrides. See per-row sources and assumptions.'])
     assumptions.append(['Quantity method','Length: page-space distance × feet per point. Area: shoelace area × scale squared. No AI bounding-box physical measurements.'])
     assumptions.append(['Waste','Adjusted quantity = base quantity × (1 + waste % / 100). See each item.'])
     for s in sheets:

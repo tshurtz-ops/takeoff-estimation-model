@@ -25,3 +25,4 @@ secrets*
 *.xls
 *.pdf
 !sample_data/drawings/residential-example.pdf
+!Final Showcase Demo Materials/Tiger Construction - Final Demo Drawing.pdf
