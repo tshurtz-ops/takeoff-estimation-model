@@ -20,7 +20,7 @@ Geometry is normalized to the entire page; measurement multiplies normalized x a
 
 Extended material cost is base quantity × (1 + waste % / 100) × unit price. Currency uses decimal half-up rounding per line. Rejected items are omitted from material subtotals but retained in exports with their status. Contingency is separate and editable. No tax, labor, equipment, overhead or permits are silently applied.
 
-AI geometry is approximate candidate geometry. AI wall/room areas and lengths are **never** used as calibrated physical quantities. Those records start at zero and need manual tracing. Confidence is an uncalibrated heuristic. All AI candidates start Needs Review. No API failure substitutes example results into uploaded drawings.
+AI geometry is approximate candidate geometry. AI wall/room areas and lengths are **never** used as calibrated physical quantities. Printed dimensions can supply calculated quantities. Missing measurements require review. Confidence is an uncalibrated heuristic. All AI candidates start Needs Review. No API failure substitutes example results into uploaded drawings.
 
 The example uses gross wall centerlines and gross room rectangles; opening deductions are not implied. Drywall uses entered height/sides/deductions. The basic stud formula excludes corners, openings and intersections. Prices are **Illustrative Demo Pricing — Not a Live Supplier Quote**.
 
@@ -49,7 +49,7 @@ See [IMPLEMENTATION_STATUS.md](IMPLEMENTATION_STATUS.md) for verified results an
 
 ## Showcase preparation
 
-The [public Product Showcase Website](https://tshurtz-ops.github.io/takeoff-estimation-model/) and its [source](showcase/index.html), [live demo guide](LIVE_DEMO_GUIDE.md), [recording script](PRODUCT_DEMO_SCRIPT.md), [test results](FINAL_TEST_RESULTS.md), and [rubric checklist](FINAL_SHOWCASE_CHECKLIST.md) are included. A recorded demonstration and a dated midterm comparison are still required before submission. The supplied product report describes feedback from five prototype participants; original test data and the timing of individual changes were not provided.
+The [public Product Showcase Website](https://tshurtz-ops.github.io/takeoff-estimation-model/) and its [source](showcase/index.html), [live demo guide](LIVE_DEMO_GUIDE.md), [recording script](PRODUCT_DEMO_SCRIPT.md), [test results](FINAL_TEST_RESULTS.md), and [rubric checklist](FINAL_SHOWCASE_CHECKLIST.md) are included. Watch the [final demonstration on YouTube](https://www.youtube.com/watch?v=sAJUUowTfFw). The supplied product report describes feedback from five prototype participants; original test data and the timing of individual changes were not provided.
 
 The optional `backend/.venv/Scripts/python scripts/showcase_live_check.py` runs a real upload-to-export test using the synthetic plan and temporary local storage. It requires Clemson network or VPN access and a configured key. The saved `sample_data/expected_results/live-ai-result-2026-11-30.json` is a previously generated response, not a live result or verified estimate.
 
