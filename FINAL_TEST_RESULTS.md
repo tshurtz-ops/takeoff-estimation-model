@@ -18,3 +18,5 @@ Run November 30, 2026 in the existing working environment.
 
 ## Automated material quantities
 Live Clemson analysis and PDF evidence extraction on the Willow Creek drawing produced 4 doors, 5 windows, 288 SF of carpet, 144 SF of porcelain tile, 432 SF of luxury vinyl, 954 SF net drywall and 48 nominal studs in one verified run. The integration check changed a room to 120 SF, applied 10% waste at $4/SF, verified the $528 line cost after saving, and exported the workbook. Other runs had less complete coverage. Check each run against the answer key. The residential example also returned an incomplete provider response during testing.
+
+The Chrome rehearsal project returned gross drywall of 1,080 SF. Entering the three 3 × 7 ft door openings (63 SF per face) gave 954 SF net and $429.30 in the saved estimate. Chrome opened the carpet calculation and exported the six-sheet workbook. Fifty backend tests and three browser regression tests passed.

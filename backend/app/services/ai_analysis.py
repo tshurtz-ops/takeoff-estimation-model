@@ -51,14 +51,25 @@ def run_analysis(job_id):
         job.update(status='running',started_at=now());put(c,'jobs',job)
     try:
         scopes = ("doors and windows", "floor finishes ONLY: for each room output category flooring, label the specified material, location the room, method area, inputs length and width, never count rooms. If finish unspecified label as room area, category room", "ceilings, walls, framing, drywall, trim, paint, concrete and structural materials")
-        passes = [request_analysis(sheet, scope) for scope in scopes]
-        result = passes[0]
+        passes = []
+        incomplete = []
+        for scope in scopes:
+            try:
+                passes.append(request_analysis(sheet,scope))
+            except ValueError:
+                passes.append(None)
+                incomplete.append(scope.split(":")[0])
+        valid = [part for part in passes if part is not None]
+        if not valid:
+            raise ValueError("No complete structured analysis pass")
+        result = valid[0].model_copy(deep=True)
+        findings = [part.detected_items if part else [] for part in passes]
         opening_categories = {"door","window"}
         finish_categories = {"room","flooring"}
         result.detected_items = (
-            [f for f in passes[0].detected_items if f.category in opening_categories]
-            + [f for f in passes[1].detected_items if f.category in finish_categories and f.method != "count"]
-            + [f for f in passes[2].detected_items if f.category not in opening_categories | finish_categories]
+            [f for f in findings[0] if f.category in opening_categories]
+            + [f for f in findings[1] if f.category in finish_categories and f.method != "count"]
+            + [f for f in findings[2] if f.category not in opening_categories | finish_categories]
         )
         labels = read_plan_labels(sheet)
         # Explicit room labels supersede model areas only within a matching room.
@@ -76,7 +87,9 @@ def run_analysis(job_id):
                         return True
             return False
         result.detected_items = labels + [f for f in result.detected_items if not covered(f)]
-        result.warnings = list(dict.fromkeys(w for part in passes for w in part.warnings))
+        result.warnings = list(dict.fromkeys(w for part in valid for w in part.warnings))
+        if incomplete:
+            result.warnings.append("Partial analysis. Incomplete model output for: "+", ".join(incomplete)+". Check these materials manually.")
         # Entire result validated before any findings are inserted.
         result=QuantityAnalysis.model_validate(result.model_dump())
         with db() as c:
