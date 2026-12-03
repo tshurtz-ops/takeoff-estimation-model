@@ -59,7 +59,7 @@ test('offline example: drawing, linked selection, quantity, price, review, persi
 });
 
 test('PDF upload, two-point calibration, manual measurement and invalid-key error preserves drawing',async({page,request})=>{
-  await page.goto('/');await page.getByRole('button',{name:'New Project',exact:true}).click();
+  await page.goto('/');await page.locator('.page-heading').getByRole('button',{name:'New Project',exact:true}).click();
   await page.getByRole('textbox',{name:'Project name',exact:true}).fill('Browser workflow test');
   await page.getByRole('button',{name:'Create Project',exact:true}).click();
   await expect(page.getByRole('heading',{name:'A clean sheet. A clear starting point.'})).toBeVisible();
