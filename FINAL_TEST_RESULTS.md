@@ -15,3 +15,6 @@ Run November 30, 2026 in the existing working environment.
 - Fresh clone: Windows launcher installed dependencies and completed its frontend production build. Backend tests: 30 passed (with deprecation/cache warnings).
 - Live isolated application API check: synthetic PDF upload, real Clemson AI analysis (38 candidates), all candidates marked Needs Review, price edit, and Excel export reopened and checked. Candidate counts vary; this does not establish takeoff accuracy.
 - Showcase screenshots were captured from the running application using the prevalidated synthetic example. GitHub Pages activation requires repository administrator access; video, team information, and a dated midterm comparison remain outstanding.
+
+## Automated material quantities
+Live Clemson analysis and PDF evidence extraction on the Willow Creek drawing produced 4 doors, 5 windows, 288 SF of carpet, 144 SF of porcelain tile, 432 SF of luxury vinyl, 954 SF net drywall and 48 nominal studs in one verified run. The integration check changed a room to 120 SF, applied 10% waste at $4/SF, verified the $528 line cost after saving, and exported the workbook. Other runs had less complete coverage. Check each run against the answer key. The residential example also returned an incomplete provider response during testing.

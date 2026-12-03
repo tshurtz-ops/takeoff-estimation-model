@@ -62,3 +62,9 @@ The supplied product report describes participant feedback and requests for manu
 AI-identified materials receive preliminary, editable reference prices after analysis. Check the pricing status and rate basis, resolve items marked Pricing Required, and verify supplier quotations before bidding. See [Clemson material cost references](PRICING.md).
 
 The fictional Willow Creek drawing used in the recording script is included in the submission package. The answer key is separate from the upload.
+
+## Drawing-based quantity calculations
+
+Analyze a sheet to read openings, finishes and structural materials in three Clemson requests. Related sheet text from the same PDF supplies schedule context. Open a finding to inspect its room, evidence, formula and measured inputs. Edit one key=value per line. Lengths default to feet except stud spacing, which requires an explicit unit such as 16 in. Waste applies to the net quantity before material pricing. Unsupported specifications and incomplete measurements need review. Open the room and consolidated breakdown in Takeoff or Estimate. Excel includes both breakdowns and editable line cost and summary formulas.
+
+Model coverage varies. Check openings by tag, compare room areas with the plan, and check wall runs and opening deductions before approving the estimate. Consolidation uses matching material labels and units. Different model labels may require manual reconciliation.

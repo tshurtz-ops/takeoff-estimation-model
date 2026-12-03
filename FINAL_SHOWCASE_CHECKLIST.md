@@ -16,3 +16,7 @@ Peers evaluate functionality, usability, and product communication during the sh
 
 ## Submission
 Submit the source ZIP and GitHub link in Canvas. Record and embed the demo, verify its public playback, prepare a working live demonstration, and confirm the midterm comparison before submission.
+
+- Inspect a live material calculation, compare its inputs with the drawing and review its preliminary material rate.
+- Compare room totals, opening tags and stud spacing with the answer key before recording.
+- Demonstrate the room and consolidated Excel worksheets. The final recording and peer evaluations remain team/course activities.

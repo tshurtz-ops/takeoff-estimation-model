@@ -6,6 +6,7 @@ export interface Item {
   quantity:number;unit:string;unit_price:number;pricing_status?:string;pricing_basis?:string;waste_percent:number;extended_cost:number;adjusted_quantity:number;
   geometry:Geometry|null;source_type:string;confidence:number|null;review_status:Review;notes:string;
   measurement:string|null;parent_id?:string;wall_height?:number;finished_sides?:number;opening_deduction?:number;stud_spacing?:number;
+  calculation?:{method:string;formula?:string;assumptions?:Record<string,string>;location:string;inputs:Record<string,string>;source:string;status:string};
   original_quantity?:number;original_ai?:unknown;
 }
 export interface Sheet {

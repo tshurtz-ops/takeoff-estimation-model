@@ -28,6 +28,8 @@ CATALOG = {
 
 
 def apply_reference(item):
+    if item.get('calculation'):
+        item.update(unit_price=0,pricing_source=None,pricing_version=None)
     category = item['category']
     evidence = (item['material_name'] + ' ' + item.get('description', '')).lower().replace('×', 'x')
     item.update(pricing_status='Pricing Required', pricing_basis='Material specification or comparable rate required.')
@@ -87,6 +89,8 @@ def apply_reference(item):
                     basis = 'Stud lumber plus three plates per wall LF. Excludes openings and connectors. '
     if key:
         rate = CATALOG[key]
+        if item.get("calculation") and item["unit"] != (unit or rate.unit):
+            return
         item.update(unit=unit or rate.unit, unit_price=round(rate.price*factor,2),
                     pricing_status='Estimated · review', pricing_basis=basis+rate.basis,
                     pricing_source=rate.url, pricing_version='Clemson budget 2026-12-02')

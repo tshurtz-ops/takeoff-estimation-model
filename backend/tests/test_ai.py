@@ -2,11 +2,11 @@ import httpx
 import pytest
 from openai import APITimeoutError
 from pydantic import ValidationError
-from app.schemas import AnalysisResult
+from app.schemas import QuantityAnalysis as AnalysisResult
 from app.services import ai_analysis
 
 def result():
-    return {'drawing_type':'residential_floor_plan','page_summary':'Test candidates','scale_candidates':[], 'warnings':['Incomplete coverage'], 'detected_items':[{'category':'door','label':'Interior door','geometry':{'type':'point','point':{'x':.5,'y':.5}},'quantity':1,'unit':'EA','confidence':.8,'reasoning_summary':'Visible door swing','evidence_type':'detected_object'},{'category':'wall','label':'Wall candidate','geometry':{'type':'line','points':[{'x':0,'y':0},{'x':1,'y':0}]},'quantity':999,'unit':'LF','confidence':.7,'reasoning_summary':'Approximate wall line','evidence_type':'detected_object'}]}
+    return {'drawing_type':'residential_floor_plan','page_summary':'Test candidates','scale_candidates':[], 'warnings':['Incomplete coverage'], 'detected_items':[{'category':'door','location':'Hall','method':'count','inputs':'count=1','component_id':'D1','label':'Interior door','geometry':{'type':'point','point':{'x':.5,'y':.5}},'quantity':1,'unit':'EA','confidence':.8,'reasoning_summary':'Visible door swing','evidence_type':'detected_object'},{'category':'wall','location':'Hall','method':'linear','inputs':'','component_id':'','label':'Wall candidate','geometry':{'type':'line','points':[{'x':0,'y':0},{'x':1,'y':0}]},'quantity':999,'unit':'LF','confidence':.7,'reasoning_summary':'Approximate wall line','evidence_type':'detected_object'}]}
 
 def uploaded(client):
     from test_api import upload,new_project
@@ -28,7 +28,7 @@ def test_structured_output_supported_schema():
 
 def test_valid_ai_never_measures_or_approves(client,monkeypatch):
     p,sid=uploaded(client);monkeypatch.setenv('RCD_LLM_API_KEY','test-key')
-    monkeypatch.setattr(ai_analysis,'request_analysis',lambda s:AnalysisResult.model_validate(result()))
+    monkeypatch.setattr(ai_analysis,'request_analysis',lambda s,scope:AnalysisResult.model_validate(result() if scope=="doors and windows" else dict(result(),detected_items=result()["detected_items"][1:] if scope.startswith("ceilings") else [])))
     r=client.post(f'/api/sheets/{sid}/analyze');assert r.status_code==202
     job=client.get('/api/analysis/'+r.json()['id']).json();assert job['status']=='completed'
     items=client.get('/api/projects/'+p['id']).json()['items'];assert len(items)==2
@@ -39,7 +39,7 @@ def test_valid_ai_never_measures_or_approves(client,monkeypatch):
 @pytest.mark.parametrize('failure',['timeout','invalid','api'])
 def test_ai_failure_preserves_data(client,monkeypatch,failure):
     p,sid=uploaded(client);monkeypatch.setenv('RCD_LLM_API_KEY','test-key')
-    def fail(s):
+    def fail(s,scope):
         if failure=='timeout':raise APITimeoutError(request=httpx.Request('POST','https://llm.rcd.clemson.edu/v1/chat/completions'))
         if failure=='invalid':AnalysisResult.model_validate({'unexpected':'bad'})
         raise RuntimeError('secret response should not leak')

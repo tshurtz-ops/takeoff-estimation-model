@@ -81,9 +81,9 @@ def test_current_edits_export_and_review_flags(client):
     assert client.patch(f"/api/takeoff/{i['id']}",json={'quantity':'NaN'}).status_code==422
     assert client.get('/api/projects/example').json()['items'][10]['quantity']==7
     wb=load_workbook(io.BytesIO(client.get('/api/projects/example/export/xlsx').content))
-    assert wb.sheetnames==['Project Summary','Material Takeoff','Review Flags','Assumptions']
+    assert wb.sheetnames==['Project Summary','Material Takeoff','Review Flags','Assumptions','Room Quantities','Consolidated Materials']
     row=next(r for r in wb['Material Takeoff'].iter_rows(min_row=2,values_only=True) if r[0]==i['id'])
-    assert row[3]==7 and row[5]==200 and row[6]==1540 and row[8]=='Needs Review'
+    assert row[3]==7 and row[5]==200 and row[6].startswith('=IF(') and row[8]=='Needs Review'
     assert any(r[0]==i['id'] for r in wb['Review Flags'].iter_rows(min_row=2,values_only=True))
     assert wb['Material Takeoff'].freeze_panes=='A2'
     csv_text=client.get('/api/projects/example/export/csv').text.lstrip('\ufeff')

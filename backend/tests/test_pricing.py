@@ -23,13 +23,13 @@ def test_material_rate_and_billing_unit(category, label, unit, expected):
         assert item['pricing_source'].startswith('https://')
 
 def test_reference_cost_override_and_reopen(client, monkeypatch):
-    from app.schemas import AnalysisResult
+    from app.schemas import QuantityAnalysis as AnalysisResult
     from app.services import ai_analysis
     from test_ai import result, uploaded
 
     project, sheet_id = uploaded(client)
     monkeypatch.setenv('RCD_LLM_API_KEY', 'test-key')
-    monkeypatch.setattr(ai_analysis, 'request_analysis', lambda sheet: AnalysisResult.model_validate(result()))
+    monkeypatch.setattr(ai_analysis, 'request_analysis', lambda sheet,scope: AnalysisResult.model_validate(result() if scope=="doors and windows" else dict(result(),detected_items=result()["detected_items"][1:] if scope.startswith("ceilings") else [])))
     client.post(f'/api/sheets/{sheet_id}/analyze').raise_for_status()
     url = f"/api/projects/{project['id']}"
     saved = client.get(url).json()

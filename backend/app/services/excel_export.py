@@ -49,6 +49,37 @@ def workbook(project,items,sheets):
     for i in items:
         if i.get('measurement') in ('drywall','framing'):
             assumptions.append([safe(i['material_name']),f"Parent: {i.get('parent_id')}; height {i.get('wall_height','n/a')} ft; sides {i.get('finished_sides','n/a')}; opening deduction {i.get('opening_deduction',0)} SF; stud spacing {i.get('stud_spacing','n/a')} in. {i.get('notes','')}"])
+    detail=wb["Material Takeoff"]
+    for col, title in enumerate(["Location","Method","Measured inputs","Quantity status","Purchase quantity"],17):
+        detail.cell(1,col,title)
+    rooms=wb.create_sheet("Room Quantities")
+    rooms.append(["Location","Material","Net quantity","Unit","Purchase quantity","Material cost"])
+    groups={}
+    for index,item in enumerate(items,2):
+        calc=item.get("calculation") or {}
+        location=calc.get("location") or "Unassigned"
+        detail.cell(index,17,safe(location))
+        detail.cell(index,18,safe(calc.get("formula",calc.get("method",""))))
+        detail.cell(index,19,safe(", ".join(f"{k}={v}" for k,v in calc.get("inputs",{}).items())))
+        detail.cell(index,20,safe(calc.get("status",item["review_status"])))
+        detail.cell(index,21,f"=D{index}*(1+H{index}/100)")
+        detail.cell(index,7).value=f'=IF(OR(I{index}="Rejected",F{index}=""),0,ROUND(U{index}*F{index},2))'
+        if item["review_status"]=="Rejected": continue
+        if calc:
+            assumptions.append([safe(item["material_name"]),safe(f"{location} · {calc['status']} · {calc.get('formula','')} · defaults {calc.get('assumptions',{})} · {calc.get('source','')}")])
+        source="'Material Takeoff'!"
+        rooms.append([safe(location),safe(item["material_name"]),f"={source}D{index}",item["unit"],f"={source}U{index}",f"={source}G{index}"])
+        groups.setdefault((item["category"],item["material_name"].strip().casefold(),item["unit"]),[]).append(index)
+    consolidated=wb.create_sheet("Consolidated Materials")
+    consolidated.append(["Category","Material","Unit","Net quantity","Purchase quantity","Material cost"])
+    for (category,name,unit),indices in sorted(groups.items()):
+        totals=["="+"+".join(f"'Material Takeoff'!{col}{n}" for n in indices) for col in ("D","U","G")]
+        consolidated.append([safe(category),safe(name),unit,*totals])
+    summary["B7"]="=SUM('Material Takeoff'!G:G)"
+    summary["B9"]="=ROUND(B7*B8/100,2)"
+    summary["B10"]="=B7+B9"
+    for n,category in enumerate(estimate(project,items)["categories"],15):
+        summary.cell(n,2).value=f"""=SUMIF('Material Takeoff'!C:C,"{category}",'Material Takeoff'!G:G)"""
     for ws in wb:
         ws.freeze_panes='A2'; ws.auto_filter.ref=ws.dimensions
         ws.sheet_view.showGridLines=False

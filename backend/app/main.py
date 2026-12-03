@@ -15,6 +15,7 @@ from .services.estimating import estimate, priced, update_children
 from .services.measurement import calibrate, measure
 from .services.excel_export import workbook, csv_export
 from .services.pricing import apply_reference
+from .services.quantities import recalculate
 from .services.ai_analysis import run_analysis
 
 MISSING_KEY='AI analysis is not configured. Add RCD_LLM_API_KEY in backend/.env to analyze new drawings with Clemson AI. The example project and manual takeoff tools remain available.'
@@ -188,7 +189,25 @@ def patch_item(id:str,value:ItemPatch):
         if 'quantity' in changes and changes['quantity']!=item['quantity']:
             item.setdefault('original_quantity',item['quantity'])
             item.update(measurement=None,source_type='human_modified',review_status='Reviewed')
+        inputs = changes.pop("calculation_inputs", None)
+        method = changes.pop("calculation_method",None)
+        if method and inputs is None:
+            inputs = item.get("calculation",{}).get("inputs",{})
+        if inputs is not None:
+            if not item.get("calculation"): raise HTTPException(422,"No calculation inputs on this item.")
+            if method:
+                item["calculation"]["method"]=method
+            item["calculation"]["inputs"]=inputs
+            old_unit=item["unit"]
+            recalculate(item)
+            if old_unit!=item["unit"] and item.get("pricing_status")=="Manual":
+                item["pricing_status"]="Pricing Required"
+            item["review_status"]="Needs Review"
+        elif "quantity" in changes and item.get("calculation"):
+            item["calculation"]["status"]="Manual quantity override"
         item.update(changes,updated_at=now())
+        if ("material_name" in changes or inputs is not None) and item.get("calculation") and item.get("pricing_status")!="Manual":
+            apply_reference(item)
         if 'geometry' in changes and item.get('measurement') in ('length','area'):
             s=require(c,'sheets',item['sheet_id'])
             expected='line' if item['measurement']=='length' else 'polygon'

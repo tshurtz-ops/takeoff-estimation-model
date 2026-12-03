@@ -58,6 +58,8 @@ class ItemCreate(Strict):
     measurement: Literal['length', 'area'] | None = None
 
 class ItemPatch(Strict):
+    calculation_method: Literal['area','surface','trim','linear','volume','studs','paint','sheets','count','unknown'] | None = None
+    calculation_inputs: dict[str,str] | None = None
     material_name: str | None = Field(default=None, min_length=1, max_length=160)
     quantity: float | None = Field(default=None, ge=0, le=1e9)
     unit_price: float | None = Field(default=None, ge=0, le=1e8)
@@ -87,9 +89,18 @@ class Finding(Strict):
     reasoning_summary: str = Field(max_length=2000)
     evidence_type: Literal['detected_object', 'extracted_annotation', 'inferred_relationship']
 
+class QuantityFinding(Finding):
+    location: str
+    component_id: str
+    method: Literal["area","surface","trim","linear","volume","studs","paint","sheets","count","unknown"]
+    inputs: str
+
 class AnalysisResult(Strict):
     drawing_type: str
     page_summary: str
     scale_candidates: list[str]
     detected_items: list[Finding] = Field(max_length=200)
     warnings: list[str]
+
+class QuantityAnalysis(AnalysisResult):
+    detected_items: list[QuantityFinding] = Field(max_length=200)
